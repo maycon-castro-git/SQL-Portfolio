@@ -147,7 +147,7 @@ ORDER BY
     END;
 
 
--- Customer Visit Intervals
+-- Average Days Between Visits
 
 WITH customer_visits AS (
     SELECT DISTINCT
@@ -207,7 +207,7 @@ ORDER BY
 
 -- Average Days Between Visits
 
-ITH customer_visits AS (
+WITH customer_visits AS (
     SELECT DISTINCT
         customer_id,
         order_date

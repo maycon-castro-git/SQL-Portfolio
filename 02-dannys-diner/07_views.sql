@@ -115,3 +115,4 @@ WHERE table_name IN (
     'vw_monthly_revenue'
 )
 ORDER BY table_name;
+

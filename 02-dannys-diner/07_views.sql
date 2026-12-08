@@ -31,21 +31,26 @@ SELECT
     m.product_id,
     m.product_name,
     m.price AS unit_price,
-    COUNT(*) AS total_items_sold,
-    SUM(m.price) AS total_revenue,
+    COUNT(s.product_id) AS total_items_sold,
+    COALESCE(SUM(m.price * CASE
+        WHEN s.product_id IS NOT NULL THEN 1
+        ELSE 0
+    END), 0) AS total_revenue,
     ROUND(
-        SUM(m.price) * 100.0 /
-        SUM(SUM(m.price)) OVER (),
+        COUNT(s.product_id) * m.price * 100.0 /
+        NULLIF(
+            SUM(COUNT(s.product_id) * m.price) OVER (),
+            0
+        ),
         2
     ) AS revenue_percentage
-FROM sales AS s
-INNER JOIN menu AS m
-    ON s.product_id = m.product_id
+FROM menu AS m
+LEFT JOIN sales AS s
+    ON m.product_id = s.product_id
 GROUP BY
     m.product_id,
     m.product_name,
     m.price;
-
 
 -- Select View
 

@@ -29,9 +29,9 @@ SELECT
     SUM(m.price) AS product_revenue,
     ROUND(
         SUM(m.price) * 100.0 /
-        SUM(SUM(m.price)) OVER (),
+        NULLIF(SUM(SUM(m.price)) OVER (), 0),
         2
-    ) AS revenue_percentage
+    ) AS revenue_percentage 
 FROM sales AS s
 INNER JOIN menu AS m
     ON s.product_id = m.product_id

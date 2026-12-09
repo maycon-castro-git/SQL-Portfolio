@@ -1,4 +1,8 @@
 
+<p align="center">
+  <img src="./img/dannys-diner.jpg" alt="Danny's Diner" width="100%">
+</p>
+
 # Case Study #1 — Danny's Diner
 
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)

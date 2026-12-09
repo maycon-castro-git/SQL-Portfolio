@@ -107,6 +107,7 @@ ORDER BY revenue_month;
 
 
 -- Membership Impact
+
 WITH membership_sales AS (
     SELECT
         s.customer_id,
